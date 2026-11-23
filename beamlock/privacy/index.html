@@ -45,61 +45,67 @@
   <a class="back" href="/">&larr; Mythic Flow Studio</a>
 
   <h1>BEAMLOCK: Privacy Policy</h1>
-  <p class="meta">Applies to the Android game <strong>BEAMLOCK: Laser Puzzle</strong> (package <span class="dim">com.danielkaarur.beamlock</span>). Effective 8 November 2026 (first version 7 November 2026).</p>
+  <p class="meta">Applies to the Android game <strong>BEAMLOCK: Laser Puzzle</strong> (package <span class="dim">com.danielkaarur.beamlock</span>). Effective 23 November 2026 (first version 7 November 2026).</p>
 
   <p>BEAMLOCK is made by Mythic Flow Studio ("we", "us"). This page explains what information the game uses, why, who it is shared with, and the choices you have. If you have a question, write to <a href="mailto:hello@mythicflowstudio.com">hello@mythicflowstudio.com</a>.</p>
 
   <div class="summary">
     <p><strong>In short</strong></p>
     <ul>
-      <li>No account, no email address, no password. Your progress is saved on your phone.</li>
-      <li>We do not collect your location, contacts, photos, files, phone number or payment details.</li>
-      <li>The game shows ads from Google AdMob: ads you choose to watch for a reward, and some ads between levels. AdMob uses your device's advertising ID and similar information to show and measure ads. In the EEA, the UK and Switzerland the game asks for your consent first.</li>
-      <li>Gameplay statistics are sent only if you turn on <strong>Share play data</strong>. It is off until you turn it on, and you can turn it off at any time.</li>
+      <li>No sign-in, no email address, no password. The game creates a random <strong>Player ID</strong> for your installation (shown in Options, tap to copy) so we can help you if something goes wrong.</li>
+      <li>We use Google's Firebase to see how the game is played (levels, play time, purchases) and to keep a small record per Player ID: your progress, game version, country and purchase receipts. It is never linked to your name, email or Google account.</li>
+      <li>We do not collect your precise location, contacts, photos, files, phone number or payment details.</li>
+      <li>The game shows ads from Google AdMob. In the EEA, the UK and Switzerland the game asks for your consent before ads and play statistics, and you can change your answer in Options &gt; Privacy settings.</li>
+      <li>Reminders are local notifications created on your phone. Turn them off in Options or in Android settings.</li>
       <li>We never sell your information.</li>
     </ul>
   </div>
 
   <h2>1. Information the game uses</h2>
   <ul>
-    <li><strong>Data saved on your phone.</strong> Your level progress, stars, coins, daily streak, settings and your answer to the play-data question are stored on your device only.</li>
+    <li><strong>Data saved on your phone.</strong> Your level progress, stars, coins, hints and skips, streaks, settings, reminder choice, the times you usually open the game (to time reminders) and simple play counters (play time, sessions, wins in a row) are stored on your device.</li>
+    <li><strong>Player ID.</strong> On first start the game signs in to Google Firebase Authentication <em>anonymously</em>: Firebase gives this installation a random ID. There is no name, email or password behind it. Uninstalling the game or clearing its data creates a new ID.</li>
+    <li><strong>Player record.</strong> Under that ID the game keeps a record in Google Cloud Firestore: level and chapter reached, stars, wins, coins, hints and skips, whether you own Remove Ads, daily-challenge and login-streak counts, game version (and the previous version, with the date you updated), your <strong>country</strong> (taken from your SIM card, mobile network or phone language; never GPS), total play time, number of sessions and days played, your best winning streak, a 0&ndash;1 "how much you enjoy the game" score worked out from how you play, how often the game asked you to rate it, whether reminders are on, and when you first and last played. We use it to answer support questions, to fix problems (for example a purchase that did not arrive) and to understand how the game is played.</li>
+    <li><strong>Purchase receipts.</strong> The shop sells coin, hint and skip packs and Remove Ads through Google Play. Google handles the payment, and we never see your card or payment details. For each purchase the game stores a receipt with your Player ID: the Google Play order number, the product, quantity, price, currency and time. We use it to deliver what you bought, to restore Remove Ads, to stop an order being delivered twice and to check payment questions you send us.</li>
+    <li><strong>Play statistics (Google Analytics for Firebase).</strong> The game sends events about what happens in play: levels started, finished, reset, quit or skipped, moves, time, stars, hints, daily challenges and streak rewards, shop items and purchases, ads watched for rewards, reminder and rating prompts, update prompts and session length. Firebase adds an app-instance ID, the game version, basic device information (phone model, Android version, language), and your approximate location (country and region, worked out from your IP address). Where your ad choices allow it, it may also use your device's advertising ID. If we turn on Google signals for our Analytics property, Google can add combined age-range, gender and interest reports for users who are signed in to Google and allow ads personalisation; we only ever see combined reports, never an individual's age. We use these statistics to find levels that are too hard or unclear, to see whether players come back, and to improve the game.</li>
     <li><strong>Advertising.</strong> The game shows ads served by Google AdMob: rewarded ads that you choose to watch (for example for a hint or to skip a level) and ads shown between levels. To choose, show and measure ads and to prevent ad fraud, the AdMob software in the game sends Google your device's advertising ID, your IP address (from which Google works out your approximate location), basic device and app information (such as the phone model, Android version, language and game version) and how you interact with the ads (views and taps). Whether ads are personalised depends on your choices: in the EEA, the UK and Switzerland the game shows Google's consent form before any ad is requested.</li>
-    <li><strong>Gameplay statistics (only if you agree).</strong> The first time you open the menu, the game asks whether you want to share play data, and the answer starts as no. If you turn it on, here or later with <strong>Share play data</strong> in the game's options, the game sends Unity Analytics what happens in play: which levels you start, finish, reset, quit or skip, how long they take, how many moves and tries, hints used, daily challenges and streak rewards, and items picked in the shop. Unity Analytics adds a random ID it creates for this installation of the game, basic device and app information (such as the phone model, Android version, language and game version) and your approximate location (your country, worked out from your IP address). It is not linked to your name, email or Google account. We use it only to find levels that are too hard or unclear and to improve the game.</li>
-    <li><strong>Purchases.</strong> The shop sells coin, hint and skip packs and Remove Ads through Google Play. Google handles the payment, and we never see your card or payment details. The game receives a record of what you bought so it can deliver it, and Google Play lets the game restore Remove Ads if you reinstall. If you turned on Share play data, which product you bought is also recorded with the gameplay statistics.</li>
+    <li><strong>Reminders.</strong> If you allow notifications, the game schedules up to three reminders on your phone after you leave (about 1, 3 and 7 days later), at the time you usually play. They are created and kept on your phone; nothing about them is sent to us except whether you allowed notifications and whether you opened the game from one.</li>
+    <li><strong>Google Play features.</strong> The game may show Google Play's own rating window and Google Play's update prompt. Google runs both; we never see your rating or your Google account.</li>
     <li><strong>Crash and install statistics.</strong> Google Play gives us anonymous, combined statistics about installs, crashes and app performance under <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</li>
   </ul>
 
   <h2>2. How we use it</h2>
-  <p>To run the game and save your progress, to show ads through Google AdMob, which keeps the game free, and, if you agreed, to see how levels play so we can make the game better. We do not sell or rent your information.</p>
+  <p>To run the game and save your progress, to deliver and restore purchases and help with payment questions, to show ads through Google AdMob, which keeps the game free, to send the reminders you allowed, and to see how the game is played so we can make it better. We do not sell or rent your information, and we do not use it to decide anything about you outside the game.</p>
 
   <h2>3. Who it is shared with</h2>
   <ul>
-    <li><strong>Google</strong>, which distributes the game through Google Play and serves its ads through AdMob. Google uses the advertising information as described in <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
-    <li><strong>Unity Technologies</strong>, which provides Unity Analytics, only if you turned on Share play data. Unity processes this data for us; see the <a href="https://unity.com/legal/privacy-policy">Unity Privacy Policy</a>.</li>
+    <li><strong>Google</strong>, which distributes the game through Google Play, serves its ads through AdMob and provides Firebase (Analytics, Authentication and Cloud Firestore), which process data for us on Google's servers, which may be outside your country. Google uses the advertising information as described in <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>; Firebase's terms are at <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a>.</li>
     <li><strong>Authorities</strong>, only if the law requires it.</li>
   </ul>
 
   <h2>4. How long it is kept</h2>
   <ul>
     <li>Data saved on your phone stays there until you clear the game's data or uninstall it.</li>
-    <li>Gameplay statistics are kept in Unity Analytics under Unity's retention rules, and we can delete them on request.</li>
+    <li>Your player record and purchase receipts are kept while the game is offered, or until you ask us to delete them. Receipts may be kept longer where tax or consumer law requires.</li>
+    <li>Play statistics are kept by Google Analytics for the period set in our account (at most 14 months); after that only combined reports remain.</li>
     <li>Advertising information is kept by Google under its own retention rules (see the Google Privacy Policy).</li>
   </ul>
 
   <h2>5. Your choices</h2>
   <ul>
-    <li>Turn <strong>Share play data</strong> off in the game's options to stop gameplay statistics from being sent.</li>
+    <li>In the EEA, the UK and Switzerland, change your ads and statistics choices at any time in <strong>Options &gt; Privacy settings</strong>.</li>
+    <li>Turn reminders off in <strong>Options &gt; Reminders</strong>, or turn off notifications for BEAMLOCK in Android settings.</li>
     <li>You can reset or delete your advertising ID, or opt out of personalised ads, in your phone's settings (on most phones: Settings &gt; Privacy &gt; Ads, or Settings &gt; Google &gt; Ads).</li>
     <li>Uninstalling the game, or clearing its data in Android settings, removes everything stored on your phone.</li>
-    <li>To ask what we hold about you, or to have your gameplay statistics deleted, email <a href="mailto:hello@mythicflowstudio.com">hello@mythicflowstudio.com</a>. Because the game has no accounts, we may need your help to identify your data.</li>
+    <li>To see or delete what we hold about you, email <a href="mailto:hello@mythicflowstudio.com">hello@mythicflowstudio.com</a> with your Player ID (Options, tap the line under the version to copy it). We will delete your player record and purchase receipts (unless the law requires us to keep a receipt) and ask Google to delete your play statistics.</li>
   </ul>
-  <p>If you are in the European Economic Area or the UK, we process gameplay statistics on the basis of your consent, which you can withdraw at any time in the game's options. Advertising data is processed by Google on the basis of the consent you give (or refuse) in the consent form. You also have the right to complain to your local data protection authority.</p>
+  <p>If you are in the European Economic Area, the UK or Switzerland, we process play statistics and advertising data on the basis of the consent you give (or refuse) in Google's consent form, and you can withdraw it at any time in Options &gt; Privacy settings. We keep the player record and purchase receipts because we need them to provide the game and the items you bought, and to answer your questions (contract and legitimate interests). You also have the right to complain to your local data protection authority.</p>
 
   <h2>6. Children</h2>
-  <p>BEAMLOCK is not directed at children under 13, and we do not knowingly collect personal information from them. If you believe a child under 13 has given us personal information, email us and we will delete it.</p>
+  <p>BEAMLOCK is not directed at children under 13, and we do not knowingly collect personal information from them. If you believe a child under 13 has given us personal information, or a child made a purchase without permission, email us with the Player ID and we will delete the data and help with the refund request to Google Play.</p>
 
   <h2>7. Security</h2>
-  <p>The ad and analytics services the game uses send data over encrypted (HTTPS) connections. No system is perfectly secure, but we keep the information we handle to the minimum the game needs.</p>
+  <p>The game sends data over encrypted (HTTPS) connections. Each player record can only be read and written by the installation that owns its Player ID, and purchase receipts cannot be changed once written. No system is perfectly secure, but we keep the information we handle to the minimum the game needs.</p>
 
   <h2>8. Changes to this policy</h2>
   <p>If the game starts using information in a new way, we will update this page and its effective date before the change reaches players.</p>
