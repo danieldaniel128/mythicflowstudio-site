@@ -53,12 +53,15 @@
       "@id": "https://mythicflowstudio.com/#beamlock",
       "name": "BEAMLOCK",
       "url": "https://mythicflowstudio.com/#beamlock",
-      "description": "A grid laser-routing puzzle for Android. Bend the light and lock the switches with mirrors, splitters, switches and doors, portals and color mixing across 200 levels, plus a daily challenge.",
+      "description": "A grid laser-routing puzzle for Android. Bend the light and lock the switches with mirrors, splitters, switches and doors, portals and color mixing across 200 handcrafted levels and endless ones after them, plus a daily challenge.",
       "genre": "Puzzle",
       "gamePlatform": "Android",
       "operatingSystem": "Android",
       "applicationCategory": "Game",
       "image": "https://mythicflowstudio.com/assets/img/beamlock-icon-512.png",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.danielkaarur.beamlock",
+      "sameAs": "https://play.google.com/store/apps/details?id=com.danielkaarur.beamlock",
+      "contributor": { "@type": "Person", "name": "jvxdesign", "url": "https://github.com/jvxdesign", "description": "UX design" },
       "author": { "@id": "https://mythicflowstudio.com/#organization" },
       "publisher": { "@id": "https://mythicflowstudio.com/#organization" }
     },
@@ -153,7 +156,7 @@
   .screen{position:relative; overflow:hidden; background:#000; border-radius:clamp(14px,2.2vw,30px)}
   .screen video{display:block; width:100%; height:100%; object-fit:cover}
   .stage--wide .screen{aspect-ratio:1030/480}
-  .stage--tall .screen{aspect-ratio:720/1544}
+  .stage--tall .screen{aspect-ratio:720/1280}
   /* the footage's own colours, spilled softly onto the black under the river */
   .glow{position:absolute; z-index:-2; inset:-14% -7%; opacity:.62; pointer-events:none; filter:blur(56px) saturate(1.35);
         -webkit-mask-image:radial-gradient(closest-side, #000 35%, transparent); mask-image:radial-gradient(closest-side, #000 35%, transparent)}
@@ -215,6 +218,19 @@
   .play-badge{display:inline-block; border-radius:10px}
   .play-badge img{height:60px; width:auto}
   .game-icon{width:56px; height:56px; border-radius:14px}
+
+  /* getting the game: a QR code to scan from the screen, beside the store badge and the trailer.
+     Phones get a "QR code" button instead, which shows the code big (to show someone else). */
+  .get{display:flex; align-items:center; gap:22px; margin-top:24px}
+  .get .actions{margin-top:0; flex-direction:column; align-items:flex-start}
+  .qr-tile{display:grid; justify-items:center; gap:9px; flex:none; text-decoration:none; cursor:zoom-in}
+  .qr-tile img{width:135px; height:135px; border-radius:12px; background:#fff; transition:transform .15s ease}
+  .qr-tile span{font-size:10.5px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--mist)}
+  .qr-btn{display:none}
+  @media (hover:hover){ .qr-tile:hover img{transform:translateY(-2px)} }
+  .credit{margin-top:26px; color:var(--mist); font-size:12px; font-weight:600; letter-spacing:.2em; text-transform:uppercase}
+  .credit a{display:inline-flex; align-items:center; min-height:44px; color:var(--ink); text-decoration:underline; text-decoration-color:var(--accent); text-decoration-thickness:2px; text-underline-offset:5px}
+  @media (hover:hover){ .credit a:hover{color:var(--accent)} }
 
   .stage--wide{width:min(1120px, 100% - 2 * var(--pad)); margin:clamp(112px,14vh,150px) auto 0}
   .game-more{padding-top:clamp(56px,8vh,88px); min-height:clamp(390px,50vh,470px)}
@@ -309,6 +325,17 @@
                  border:1px solid rgba(255,255,255,.4); background:rgba(10,10,12,.8); color:var(--ink)}
   .trailer-close svg{width:18px; height:18px}
 
+  /* ---------------------------------------------------------- QR code dialog: a big code on white, easy to scan from another phone */
+  .qr{width:min(440px, calc(100vw - 32px)); max-width:none; padding:0; border:0; background:transparent; overflow:visible}
+  .qr::backdrop{background:rgba(5,5,7,.92)}
+  .qr-box{position:relative; padding:30px 24px 22px; border-radius:22px; background:#fff; color:var(--void); text-align:center; box-shadow:0 30px 90px rgba(0,0,0,.7)}
+  .qr-box .label{color:#5b5b55}
+  .qr-title{margin:8px 0 12px; font-size:clamp(26px,7vw,34px); font-weight:800}
+  .qr-img{width:min(100%, 58svh); height:auto; aspect-ratio:1; margin:0 auto}
+  .qr-note{max-width:30ch; margin:10px auto 0; color:#5b5b55; font-size:14px; line-height:1.45}
+  .qr-close{position:absolute; top:10px; right:10px; width:44px; height:44px; display:grid; place-items:center; border:0; border-radius:50%; background:#ecece8; color:var(--void); cursor:pointer}
+  .qr-close svg{width:18px; height:18px}
+
   /* ---------------------------------------------------------- arriving on scroll (never on an island: it must not move after the river is drawn) */
   @media (prefers-reduced-motion:no-preference){
     .js .rv{opacity:0; transform:translateY(18px); transition:opacity .45s ease, transform .45s cubic-bezier(.2,.7,.2,1)}
@@ -344,6 +371,13 @@
     .game--tall .game-name{font-size:clamp(36px,11.4vw,64px)}
     .game-head .bank-r{margin-top:18px}
     .actions{margin-top:16px}
+    .get{display:block; margin-top:20px}
+    .get .actions{flex-direction:row; flex-wrap:wrap; align-items:center}
+    .qr-tile{display:none}
+    /* beside the badge, the same height: a square button that shows the code big */
+    .qr-btn{display:inline-flex; width:60px; min-height:60px; padding:0; border-radius:10px; border-color:#a6a6a6}
+    .qr-btn svg{width:26px; height:26px}
+    .qr-btn-text{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
     .stage--wide{width:auto; margin:60px 10px 0}
     .stage--wide .screen{border-radius:14px}
     .game-more{min-height:0; padding-top:42px}
@@ -453,14 +487,26 @@
       <i class="gap" data-river-via aria-hidden="true"></i>
       <div class="bank-r rv">
         <p class="hook">Hatch · Eat · Grow · Rule</p>
-        <div class="actions">
-          <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.daniel.apexdragon" target="_blank" rel="noopener">
-            <img src="assets/img/google-play-badge.png" width="564" height="168" alt="Get it on Google Play" decoding="async">
+        <!-- GET THE GAME: the QR code opens the same Play page as the badge (assets/img/qr-*.svg, made with
+             ffmpeg's qrencode and checked with its quirc reader). Tapping it shows it bigger. -->
+        <div class="get">
+          <a class="qr-tile" href="assets/img/qr-apexdragon.svg" data-qr-open data-qr-name="Apex Dragon">
+            <img src="assets/img/qr-apexdragon.svg" width="135" height="135" alt="QR code for Apex Dragon on Google Play" decoding="async">
+            <span>Scan to install</span>
           </a>
-          <a class="btn btn-ghost" href="assets/media/apexdragon-trailer.mp4" data-trailer-open>
-            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="6" cy="6" r="5"/><path d="M4.9 3.9v4.2L8.2 6Z" fill="currentColor" stroke="none"/></svg>
-            Watch the trailer
-          </a>
+          <div class="actions">
+            <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.daniel.apexdragon" target="_blank" rel="noopener">
+              <img src="assets/img/google-play-badge.png" width="564" height="168" alt="Get it on Google Play" decoding="async">
+            </a>
+            <a class="btn btn-ghost qr-btn" href="assets/img/qr-apexdragon.svg" data-qr-open data-qr-name="Apex Dragon">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.75" y="1.75" width="4.75" height="4.75" rx="1"/><rect x="9.5" y="1.75" width="4.75" height="4.75" rx="1"/><rect x="1.75" y="9.5" width="4.75" height="4.75" rx="1"/><path fill="currentColor" stroke="none" d="M9.5 9.5h2v2h-2zM12.25 12.25h2v2h-2zM12.25 9.5h2V11h-2zM9.5 12.75H11v1.5H9.5z"/></svg>
+              <span class="qr-btn-text">QR code</span>
+            </a>
+            <a class="btn btn-ghost" href="assets/media/apexdragon-trailer.mp4" data-trailer-open="apex-trailer">
+              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="6" cy="6" r="5"/><path d="M4.9 3.9v4.2L8.2 6Z" fill="currentColor" stroke="none"/></svg>
+              Watch the trailer
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -510,23 +556,43 @@
   <section class="game game--tall" id="beamlock" data-place="beamlock" data-stage style="--accent: var(--beam)" aria-labelledby="beamlock-name">
     <div class="wrap duo">
       <div class="copy-head rv">
-        <p class="label status"><span class="pulse" aria-hidden="true"></span>02 · In closed testing</p>
+        <p class="label status"><span class="pulse" aria-hidden="true"></span>02 · On Google Play</p>
         <h2 class="game-name" id="beamlock-name">Beamlock</h2>
         <p class="hook">Bend the light · Lock the switches</p>
+        <div class="get">
+          <a class="qr-tile" href="assets/img/qr-beamlock.svg" data-qr-open data-qr-name="BEAMLOCK">
+            <img src="assets/img/qr-beamlock.svg" width="135" height="135" alt="QR code for BEAMLOCK on Google Play" decoding="async">
+            <span>Scan to install</span>
+          </a>
+          <div class="actions">
+            <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.danielkaarur.beamlock" target="_blank" rel="noopener">
+              <img src="assets/img/google-play-badge.png" width="564" height="168" alt="Get it on Google Play" decoding="async">
+            </a>
+            <a class="btn btn-ghost qr-btn" href="assets/img/qr-beamlock.svg" data-qr-open data-qr-name="BEAMLOCK">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.75" y="1.75" width="4.75" height="4.75" rx="1"/><rect x="9.5" y="1.75" width="4.75" height="4.75" rx="1"/><rect x="1.75" y="9.5" width="4.75" height="4.75" rx="1"/><path fill="currentColor" stroke="none" d="M9.5 9.5h2v2h-2zM12.25 12.25h2v2h-2zM12.25 9.5h2V11h-2zM9.5 12.75H11v1.5H9.5z"/></svg>
+              <span class="qr-btn-text">QR code</span>
+            </a>
+            <a class="btn btn-ghost" href="assets/media/beamlock-trailer.mp4" data-trailer-open="beamlock-trailer">
+              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="6" cy="6" r="5"/><path d="M4.9 3.9v4.2L8.2 6Z" fill="currentColor" stroke="none"/></svg>
+              Watch the trailer
+            </a>
+          </div>
+        </div>
       </div>
 
-      <!-- MEDIA: real in-game footage, portrait 1080x2316, recorded at a real phone resolution, no audio. -->
+      <!-- MEDIA: real in-game footage of the board (captured in Unity, Nov 2026) with the hooks from our ads,
+           portrait 720x1280, no audio. The clips play one after another. -->
       <figure class="stage stage--tall">
-        <div class="glow" aria-hidden="true"><img src="assets/media/beamlock-level200-poster.jpg" width="720" height="1544" alt="" loading="lazy" decoding="async"></div>
+        <div class="glow" aria-hidden="true"><img src="assets/media/beamlock-h1-poster.jpg" width="720" height="1280" alt="" loading="lazy" decoding="async"></div>
         <div class="screen" data-river-island>
-          <video data-footage muted playsinline preload="metadata" width="720" height="1544"
-                 poster="assets/media/beamlock-level200-poster.jpg" src="assets/media/beamlock-level200.mp4"
-                 aria-label="BEAMLOCK gameplay, level 200: the laser from the emitter is routed through splitters, switches, a door and a crate, with color mixing, until all three rings light up for a three-star clear."></video>
+          <video data-footage muted playsinline preload="metadata" width="720" height="1280"
+                 poster="assets/media/beamlock-h1-poster.jpg" src="assets/media/beamlock-h1.mp4"
+                 aria-label="BEAMLOCK gameplay: one ring is still dark, and one mirror in the right cell lights it. Then one beam is split to light three rings, and red and blue light mix into purple."></video>
         </div>
       </figure>
 
       <div class="copy-more rv">
-        <p class="pitch">A grid laser-routing puzzle. Place mirrors, trip switches and mix colors to guide the beam through every ring on the board.</p>
+        <p class="pitch">A grid laser-routing puzzle. Drag in mirrors, trip switches and mix colors to guide the beam through every ring on the board. 200 handcrafted levels, endless ones after that, and a daily challenge.</p>
         <ul class="hl" aria-label="Highlights">
           <li>Mirrors &amp; reflection</li>
           <li>Switches &amp; doors</li>
@@ -538,21 +604,19 @@
         <div class="clips" role="group" aria-label="Choose a clip">
           <span class="label live"><span class="pulse" aria-hidden="true"></span>Real gameplay</span>
           <button class="clip is-on" type="button" data-clip aria-pressed="true"
-                  data-src="assets/media/beamlock-level200.mp4" data-poster="assets/media/beamlock-level200-poster.jpg"
-                  data-label="BEAMLOCK gameplay, level 200: the laser from the emitter is routed through splitters, switches, a door and a crate, with color mixing, until all three rings light up for a three-star clear.">Level 200</button>
+                  data-src="assets/media/beamlock-h1.mp4" data-poster="assets/media/beamlock-h1-poster.jpg"
+                  data-label="BEAMLOCK gameplay: one ring is still dark, and one mirror in the right cell lights it. Then one beam is split to light three rings, and red and blue light mix into purple.">1 ring left</button>
           <button class="clip" type="button" data-clip aria-pressed="false"
-                  data-src="assets/media/beamlock-level160.mp4" data-poster="assets/media/beamlock-level160-poster.jpg"
-                  data-label="BEAMLOCK gameplay, level 160, Spectrum Master: the beam is split, a door opens, and the colors are mixed to light the ring.">Level 160</button>
+                  data-src="assets/media/beamlock-h2.mp4" data-poster="assets/media/beamlock-h2-poster.jpg"
+                  data-label="BEAMLOCK gameplay: which of three numbered cells lights the last ring? Cell 2 does. Then a beam runs through portals to light every ring, and one beam is split to light three.">Which cell?</button>
+          <button class="clip" type="button" data-clip aria-pressed="false"
+                  data-src="assets/media/beamlock-h4.mp4" data-poster="assets/media/beamlock-h4-poster.jpg"
+                  data-label="BEAMLOCK gameplay in slow motion: a symmetric web of cyan beams lights up, then orange and yellow beams light the last ring.">Oddly satisfying</button>
           <button class="full" type="button" data-full aria-label="Show this clip full screen">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
           </button>
         </div>
-        <div class="actions">
-          <img class="game-icon" src="assets/img/beamlock-icon-224.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
-          <!-- CLOSED TEST: replace this mailto with the Google Group / Play opt-in link when it's ready.
-               At public release, add the Google Play link or badge next to it. -->
-          <a class="btn btn-accent" href="mailto:hello@mythicflowstudio.com?subject=BEAMLOCK%20closed%20test">Join the closed test</a>
-        </div>
+        <p class="credit">UX design by <a href="https://github.com/jvxdesign" target="_blank" rel="noopener">jvxdesign</a></p>
       </div>
     </div>
   </section>
@@ -692,7 +756,7 @@
     <div class="wrap rv">
       <p class="label">Follow along</p>
       <h2 class="sec-title" id="contact-title">Be first to play what's next.</h2>
-      <p class="contact-copy">Want in on the BEAMLOCK closed test, Apex Dragon news or new highlights? Drop us a line. Players, press and partners all welcome.</p>
+      <p class="contact-copy">Want BEAMLOCK and Apex Dragon news, new highlights or a first look at our next game? Drop us a line. Players, press and partners all welcome.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="mailto:hello@mythicflowstudio.com">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.8" y="3.2" width="12.4" height="9.6" rx="2"/><path d="m2.5 4.5 5.5 4.2 5.5-4.2"/></svg>
@@ -737,6 +801,31 @@
            poster="assets/media/apexdragon-trailer-poster.jpg" src="assets/media/apexdragon-trailer.mp4"
            aria-label="Apex Dragon trailer: a Hatchling eats and grows to Apex, duels other players' dragons, fights the three boss boars at Apex 9 and wins their powers, then picks from 17 dragons."></video>
     <button class="trailer-close" type="button" data-trailer-close aria-label="Close the trailer">
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg>
+    </button>
+  </div>
+</dialog>
+
+<!-- BEAMLOCK trailer (1920x1080, 27 s, with music): real board footage with captions, plays only when opened -->
+<dialog class="trailer" id="beamlock-trailer" aria-label="BEAMLOCK trailer">
+  <div class="trailer-box">
+    <video class="trailer-video" controls playsinline preload="none" width="1920" height="1080"
+           poster="assets/media/beamlock-trailer-poster.jpg" src="assets/media/beamlock-trailer.mp4"
+           aria-label="BEAMLOCK trailer: the laser bends round mirrors to light every ring, one beam lights three rings, beams run through portals, red and blue mix into purple, and level 200 is solved."></video>
+    <button class="trailer-close" type="button" data-trailer-close aria-label="Close the trailer">
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg>
+    </button>
+  </div>
+</dialog>
+
+<!-- QR code, shown big: the "QR code" buttons and the QR tiles fill it in with their game's code -->
+<dialog class="qr" id="qr" aria-labelledby="qr-title">
+  <div class="qr-box">
+    <p class="label">Scan to install</p>
+    <h2 class="qr-title" id="qr-title" data-qr-name>BEAMLOCK</h2>
+    <img class="qr-img" data-qr-img src="assets/img/qr-beamlock.svg" width="405" height="405" alt="QR code for BEAMLOCK on Google Play">
+    <p class="qr-note">Point a phone's camera at the code to open the game on Google Play.</p>
+    <button class="qr-close" type="button" data-qr-close aria-label="Close the QR code">
       <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg>
     </button>
   </div>
@@ -837,11 +926,12 @@
     });
   });
 
-  /* ---------- trailer: opens in a dialog and plays; closing it (button, Esc, tap outside) stops it */
-  const trailer = doc.getElementById('apex-trailer');
-  if (trailer && typeof trailer.showModal === 'function') {
+  /* ---------- trailers: each game's opens in its own dialog (data-trailer-open="<dialog id>") and plays;
+                closing it (button, Esc, tap outside) stops it. Without dialogs the link just opens the file. */
+  doc.querySelectorAll('dialog.trailer').forEach((trailer) => {
+    if (typeof trailer.showModal !== 'function') return;
     const tv = trailer.querySelector('video');
-    doc.querySelectorAll('[data-trailer-open]').forEach((a) => a.addEventListener('click', (e) => {
+    doc.querySelectorAll('[data-trailer-open="' + trailer.id + '"]').forEach((a) => a.addEventListener('click', (e) => {
       e.preventDefault();
       trailer.showModal();
       quietPlay(tv);
@@ -850,6 +940,22 @@
     trailer.querySelector('[data-trailer-close]').addEventListener('click', shut);
     trailer.addEventListener('click', (e) => { if (e.target === trailer) shut(); });
     trailer.addEventListener('close', () => tv.pause());   // Esc / back gesture
+  });
+
+  /* ---------- QR code: tapping a game's QR tile or "QR code" button shows its code big, so someone else can
+                scan it from the owner's phone (at a stand). Without dialogs the link opens the code. */
+  const qr = doc.getElementById('qr');
+  if (qr && typeof qr.showModal === 'function') {
+    const code = qr.querySelector('[data-qr-img]'), name = qr.querySelector('[data-qr-name]');
+    doc.querySelectorAll('[data-qr-open]').forEach((a) => a.addEventListener('click', (e) => {
+      e.preventDefault();
+      code.src = a.getAttribute('href');
+      code.alt = 'QR code for ' + a.dataset.qrName + ' on Google Play';
+      name.textContent = a.dataset.qrName;
+      qr.showModal();
+    }));
+    qr.querySelector('[data-qr-close]').addEventListener('click', () => qr.close());
+    qr.addEventListener('click', (e) => { if (e.target === qr) qr.close(); });
   }
 
   /* =====================================================================================
