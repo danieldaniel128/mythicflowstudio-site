@@ -155,6 +155,7 @@
   .stage{position:relative; margin:0}
   .screen{position:relative; overflow:hidden; background:#000; border-radius:clamp(14px,2.2vw,30px)}
   .screen video{display:block; width:100%; height:100%; object-fit:cover}
+  .screen img[data-shot]{display:block; width:100%; height:100%; object-fit:cover}
   .stage--wide .screen{aspect-ratio:1030/480}
   .stage--tall .screen{aspect-ratio:720/1280}
   /* the footage's own colours, spilled softly onto the black under the river */
@@ -580,14 +581,13 @@
         </div>
       </div>
 
-      <!-- MEDIA: real in-game footage of the board (captured in Unity, Nov 2026) with the hooks from our ads,
-           portrait 720x1280, no audio. The clips play one after another. -->
+      <!-- MEDIA: the same pictures as the Google Play store page (3 Dec 2026 set, blue look), 720x1280.
+           They change by themselves while on screen; the buttons pick one. -->
       <figure class="stage stage--tall">
-        <div class="glow" aria-hidden="true"><img src="assets/media/beamlock-h1-poster.jpg" width="720" height="1280" alt="" loading="lazy" decoding="async"></div>
+        <div class="glow" aria-hidden="true"><img src="assets/media/beamlock-store-1.jpg" width="720" height="1280" alt="" loading="lazy" decoding="async"></div>
         <div class="screen" data-river-island>
-          <video data-footage muted playsinline preload="metadata" width="720" height="1280"
-                 poster="assets/media/beamlock-h1-poster.jpg" src="assets/media/beamlock-h1.mp4"
-                 aria-label="BEAMLOCK gameplay: one ring is still dark, and one mirror in the right cell lights it. Then one beam is split to light three rings, and red and blue light mix into purple."></video>
+          <img data-shot src="assets/media/beamlock-store-1.jpg" width="720" height="1280" decoding="async"
+               alt="BEAMLOCK store picture: bend the laser and light every ring.">
         </div>
       </figure>
 
@@ -601,18 +601,19 @@
           <li>Color mixing</li>
           <li>Daily challenge</li>
         </ul>
-        <div class="clips" role="group" aria-label="Choose a clip">
-          <span class="label live"><span class="pulse" aria-hidden="true"></span>Real gameplay</span>
+        <div class="clips" role="group" aria-label="Choose a picture">
+          <span class="label live"><span class="pulse" aria-hidden="true"></span>From the store</span>
           <button class="clip is-on" type="button" data-clip aria-pressed="true"
-                  data-src="assets/media/beamlock-h1.mp4" data-poster="assets/media/beamlock-h1-poster.jpg"
-                  data-label="BEAMLOCK gameplay: one ring is still dark, and one mirror in the right cell lights it. Then one beam is split to light three rings, and red and blue light mix into purple.">1 ring left</button>
+                  data-shot-src="assets/media/beamlock-store-1.jpg" data-label="BEAMLOCK store picture: bend the laser and light every ring.">Light every ring</button>
           <button class="clip" type="button" data-clip aria-pressed="false"
-                  data-src="assets/media/beamlock-h2.mp4" data-poster="assets/media/beamlock-h2-poster.jpg"
-                  data-label="BEAMLOCK gameplay: which of three numbered cells lights the last ring? Cell 2 does. Then a beam runs through portals to light every ring, and one beam is split to light three.">Which cell?</button>
+                  data-shot-src="assets/media/beamlock-store-3.jpg" data-label="BEAMLOCK store picture: one beam is split to light three rings.">One beam, 3 rings</button>
           <button class="clip" type="button" data-clip aria-pressed="false"
-                  data-src="assets/media/beamlock-h4.mp4" data-poster="assets/media/beamlock-h4-poster.jpg"
-                  data-label="BEAMLOCK gameplay in slow motion: a symmetric web of cyan beams lights up, then orange and yellow beams light the last ring.">Oddly satisfying</button>
-          <button class="full" type="button" data-full aria-label="Show this clip full screen">
+                  data-shot-src="assets/media/beamlock-store-5.jpg" data-label="BEAMLOCK store picture: send the beam through portals.">Portals</button>
+          <button class="clip" type="button" data-clip aria-pressed="false"
+                  data-shot-src="assets/media/beamlock-store-6.jpg" data-label="BEAMLOCK store picture: mix red and blue light to match each ring.">Mix colours</button>
+          <button class="clip" type="button" data-clip aria-pressed="false"
+                  data-shot-src="assets/media/beamlock-store-7.jpg" data-label="BEAMLOCK store picture: 200 handcrafted levels.">200 levels</button>
+          <button class="full" type="button" data-full aria-label="Show this picture full screen">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
           </button>
         </div>
@@ -923,6 +924,37 @@
       const enter = video.requestFullscreen || video.webkitRequestFullscreen || video.webkitEnterFullscreen;
       if (!enter) return;
       try { const p = enter.call(video); if (p && p.catch) p.catch(() => {}); } catch (err) { /* full screen refused: stay inline */ }
+    });
+  });
+
+  /* ---------- store pictures: a stage with img[data-shot] shows its pictures one after another
+                (every 3.5 s, only while on screen, never under reduced motion); the buttons pick one. */
+  doc.querySelectorAll('[data-stage]').forEach((stage) => {
+    const img = stage.querySelector('img[data-shot]');
+    const shots = Array.from(stage.querySelectorAll('[data-shot-src]'));
+    if (!img || !shots.length) return;
+    const STEP = 3500;
+    let current = 0, onScreen = !hasIO, since = 0;
+    shots.forEach((b) => { const pre = new Image(); pre.src = b.dataset.shotSrc; });
+    const show = (index) => {
+      current = (index + shots.length) % shots.length;
+      const b = shots[current];
+      shots.forEach((x) => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', String(x === b)); x.style.removeProperty('--played'); });
+      img.src = b.dataset.shotSrc; img.alt = b.dataset.label; since = 0;
+    };
+    shots.forEach((b, i) => b.addEventListener('click', () => show(i)));
+    if (hasIO) new IntersectionObserver((entries) => { onScreen = entries[0].isIntersecting; }, { threshold: 0.35 }).observe(img);
+    setInterval(() => {
+      if (!onScreen || reduce.matches || doc.hidden) return;
+      since += 100;
+      shots[current].style.setProperty('--played', Math.min(1, since / STEP).toFixed(3));
+      if (since >= STEP) show(current + 1);
+    }, 100);
+    const full = stage.querySelector('[data-full]');
+    if (full) full.addEventListener('click', () => {
+      const enter = img.requestFullscreen || img.webkitRequestFullscreen;
+      if (!enter) { window.open(img.src, '_blank', 'noopener'); return; }
+      try { const p = enter.call(img); if (p && p.catch) p.catch(() => {}); } catch (err) { /* refused: stay inline */ }
     });
   });
 
