@@ -45,17 +45,18 @@
   <a class="back" href="/">&larr; Mythic Flow Studio</a>
 
   <h1>Dragon Tower Defense: Privacy Policy</h1>
-  <p class="meta">Applies to the Android game <strong>Dragon Tower Defense</strong> (package <span class="dim">com.mythicflowstudio.dragontd</span>). Effective 19 December 2026.</p>
+  <p class="meta">Applies to the Android game <strong>Dragon Tower Defense</strong> (package <span class="dim">com.mythicflowstudio.dragontd</span>). Effective 19 December 2026 (first version 19 December 2026).</p>
 
   <p>Dragon Tower Defense is made by Mythic Flow Studio ("we", "us"). This page explains what information the game uses, why, who it is shared with, and the choices you have. If you have a question, write to <a href="mailto:hello@mythicflowstudio.com">hello@mythicflowstudio.com</a>.</p>
 
   <div class="summary">
     <p><strong>In short</strong></p>
     <ul>
-      <li>No account, no sign-in, no name, no email address.</li>
-      <li>Your progress is saved only on your phone. We cannot see it.</li>
+      <li>No sign-in, no name, no email address. The game creates a random <strong>Player ID</strong> for your installation (shown in Settings, tap to copy) so we can help you if something goes wrong.</li>
+      <li>Your progress is saved on your phone. We also keep a small record per Player ID in Google's Firebase: your progress, battles, visits, where you tap on the game's screens, game version, country, phone model and error reports. It is never linked to your name, email or Google account.</li>
       <li>The game shows ads from Google AdMob, and only when you choose to watch one for a reward. For those ads Google uses some information from your device.</li>
-      <li>In the EEA, the UK and Switzerland the game asks for your consent before any ad, and you can change your answer in Settings &gt; Ad choices.</li>
+      <li>In the EEA, the UK and Switzerland the game asks for your consent before any ad and before any record is sent to us, and you can change your answer in Settings &gt; Ad choices.</li>
+      <li>The game can remind you to play, only if you allow notifications. You can switch the reminders off in Settings.</li>
       <li>There are no purchases with real money in the game.</li>
       <li>We never sell your information.</li>
     </ul>
@@ -63,41 +64,53 @@
 
   <h2>1. Information the game uses</h2>
   <ul>
-    <li><strong>Data saved on your phone.</strong> Your stages, coins, gems, keys, energy, treasures, upgrades, goals, settings, how many reward videos you watched today, and the times the game needs to count energy, idle coins and daily gifts. This is stored only on your device. It is not sent to us. If backup is turned on in your Android settings, Google may keep a copy in your own Google account.</li>
+    <li><strong>Data saved on your phone.</strong> Your stages, coins, gems, keys, energy, treasures, upgrades, goals, settings, how many reward videos you watched today, the times the game needs to count energy, idle coins and daily gifts, and at which hours you open the game and how long you play (for the reminders and the scores below). If backup is turned on in your Android settings, Google may keep a copy in your own Google account.</li>
+    <li><strong>Player ID.</strong> The game signs in to Google Firebase Authentication <em>anonymously</em>: Firebase gives this installation a random ID. There is no name, email or password behind it. Uninstalling the game or clearing its data creates a new ID.</li>
+    <li><strong>Player record.</strong> Under that ID the game keeps a record in Google Cloud Firestore: your stage, battles won and lost, coins, gems, keys and energy, upgrades, treasures, chests, enemies beaten, play time, number of visits and days played, when you first and last played, which reward videos you watched and what they earned us (as AdMob reports it to the game), whether notifications are on or off for the game, the time of day of your reminder and how often you opened the game with it, how often the game offered you to rate it, the game version, your phone's model, Android version and memory size, and your <strong>country</strong> (taken from your SIM card, mobile network or phone language; never GPS).</li>
+    <li><strong>Two scores.</strong> The record also has two numbers from 0 to 100 that the game works out from how you play: how much you seem to enjoy it (battles won, coming back, time played today) and how much of a habit it is (days, time and visits in the last week). They come only from what you do in this game, and they are not about your health or your person.</li>
+    <li><strong>Battles and visits.</strong> For each battle: the stage, how far you got, the result, how long it took, the cards you picked and what you earned. For each visit (from opening the game until you leave it): when it started and ended, what you did in numbers, how smoothly the game ran, and where in the game you left.</li>
+    <li><strong>Taps.</strong> For each visit: which buttons and places you tapped on each screen of the game, added up, with your game version, country, phone model and the shape of your screen. We use them to draw a map of where players tap. Only taps inside the game are counted, never anything outside of it, and the game has no field to type in.</li>
+    <li><strong>Reward videos.</strong> For each one: which button opened it, when, whether you watched it to the end, the stage and wave you were on, how the battle went after it, and what it earned us. We do not record which ad you saw.</li>
+    <li><strong>Error reports.</strong> When something in the game breaks or it closes unexpectedly: the time, the error message and lines of game code, where in the game it happened, the game version, your country, and your phone's model, Android version, memory size and connection type. At most 10 a day per installation.</li>
     <li><strong>Advertising.</strong> The game shows rewarded ads served by Google AdMob: you tap a button, watch a video and get a reward. To choose, show and measure ads and to prevent ad fraud, the AdMob software in the game sends Google your device's advertising ID, your IP address (from which Google works out your approximate location), basic device and app information (such as the phone model, Android version, language and game version), diagnostic information about how the ad software runs, and how you interact with the ads (views and taps). Whether ads are personalised depends on your choices: in the EEA, the UK and Switzerland the game shows Google's consent form before any ad is requested.</li>
+    <li><strong>Reminders.</strong> If you allow notifications, the game can remind you the day after you played, at the time you usually play, and again on day 3 and day 7 if you stay away. Your phone plans them itself: no message is sent from a server. You can switch them off in the game under Settings &gt; Reminders, or in Android's settings.</li>
+    <li><strong>Rating the game.</strong> After some days the game may open Google Play's own rating window. What you choose or write there goes to Google Play, not into our records, and the game is not told what it was.</li>
     <li><strong>Crash and install statistics.</strong> Google Play gives us anonymous, combined statistics about installs, crashes and app performance under <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</li>
   </ul>
   <p>We do not collect your precise location, contacts, photos, files, phone number or payment details.</p>
 
   <h2>2. How it is used</h2>
-  <p>The data on your phone keeps your progress. The advertising information is used by Google to show ads, which keep the game free. We do not sell or rent your information.</p>
+  <p>The data on your phone keeps your progress. We use the records in Firebase to see which stages are too hard, how long people play, which parts of the screens are hard to understand, to find and fix problems on different phones, and to help you if you write to us. The game itself uses the first of the two scores to choose a good moment to offer the rating window. We do not use any of this to decide anything about you outside the game. The advertising information is used by Google to show ads, which keep the game free. We do not sell or rent your information.</p>
 
   <h2>3. Who it is shared with</h2>
   <ul>
-    <li><strong>Google</strong>, which distributes the game through Google Play and serves its ads through AdMob. Google uses the advertising information as described in <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. Google's servers may be outside your country.</li>
+    <li><strong>Google</strong>, which distributes the game through Google Play, serves its ads through AdMob, and provides Firebase (Authentication and Cloud Firestore), which stores the records above for us. Google uses the advertising information as described in <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. Firebase's terms are at <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a>. Google's servers may be outside your country.</li>
     <li><strong>Authorities</strong>, only if the law requires it.</li>
   </ul>
 
   <h2>4. How long it is kept</h2>
   <ul>
     <li>Data saved on your phone stays there until you clear the game's data or uninstall the game.</li>
+    <li>Your player record, battles, visits, taps, reward video records and error reports are kept while the game is offered, or until you ask us to delete them. Totals of all players together, without Player IDs, can stay.</li>
     <li>Advertising information is kept by Google under its own rules (see the Google Privacy Policy).</li>
   </ul>
 
   <h2 id="delete">5. Your choices, and how to delete your data</h2>
   <ul>
-    <li><strong>Delete your game data:</strong> uninstall the game, or open Android Settings &gt; Apps &gt; Dragon Tower Defense &gt; Storage &gt; Clear data. This removes all progress at once. We hold no copy, so there is nothing more to delete on our side.</li>
-    <li><strong>Ads:</strong> in the EEA, the UK and Switzerland you can change your answer at any time in the game under <strong>Settings &gt; Ad choices</strong>.</li>
+    <li><strong>Delete your game data:</strong> uninstall the game, or open Android Settings &gt; Apps &gt; Dragon Tower Defense &gt; Storage &gt; Clear data. This removes all progress from your phone at once.</li>
+    <li><strong>See or delete what we hold:</strong> email <a href="mailto:hello@mythicflowstudio.com">hello@mythicflowstudio.com</a> with your Player ID (in the game: Settings, tap the Player ID to copy it). Do this before you uninstall, because the ID goes away with the game. We will delete your player record, battles, visits, taps, reward video records and error reports.</li>
+    <li><strong>Ads and records:</strong> in the EEA, the UK and Switzerland you can change your answer at any time in the game under <strong>Settings &gt; Ad choices</strong>. After a "no", the game stops sending records to us.</li>
     <li>You can reset or delete your advertising ID, or opt out of personalised ads, in your phone's settings (on most phones: Settings &gt; Privacy &gt; Ads, or Settings &gt; Google &gt; Ads).</li>
+    <li><strong>Reminders:</strong> switch them off under <strong>Settings &gt; Reminders</strong> in the game, or in Android's settings.</li>
     <li>You never have to watch an ad. They only play when you tap a button that shows a video sign.</li>
   </ul>
-  <p>If you are in the European Economic Area, the UK or Switzerland, advertising data is processed on the basis of the consent you give (or refuse) in Google's consent form. You also have the right to complain to your local data protection authority.</p>
+  <p>If you are in the European Economic Area, the UK or Switzerland, advertising data and the records in Firebase are processed on the basis of the consent you give (or refuse) in Google's consent form, and you can withdraw it at any time in Settings &gt; Ad choices. You also have the right to complain to your local data protection authority.</p>
 
   <h2>6. Children</h2>
-  <p>Dragon Tower Defense is not directed at children under 13, and we do not knowingly collect personal information from them. If you have a question about a child and this game, write to <a href="mailto:hello@mythicflowstudio.com">hello@mythicflowstudio.com</a>.</p>
+  <p>Dragon Tower Defense is not directed at children under 13, and we do not knowingly collect personal information from them. If you believe a child under 13 has given us information, email <a href="mailto:hello@mythicflowstudio.com">hello@mythicflowstudio.com</a> with the Player ID and we will delete it.</p>
 
   <h2>7. Security</h2>
-  <p>The ad software sends its data over encrypted (HTTPS) connections. Your progress never leaves your phone, apart from the Android backup described above.</p>
+  <p>The game and the ad software send data over encrypted (HTTPS) connections. Each installation can only write records under its own Player ID, and the records cannot be read from a phone. No system is perfectly secure, but we keep the information we handle to the minimum the game needs.</p>
 
   <h2>8. Changes to this policy</h2>
   <p>If the game starts using information in a new way, we will update this page and its effective date before the change reaches players.</p>
