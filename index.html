@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mythic Flow Studio · Apex Dragon &amp; BEAMLOCK for Android</title>
-<meta name="description" content="Mythic Flow Studio makes Android games. Watch real gameplay highlights from BEAMLOCK, a laser-routing puzzle, and Apex Dragon, an online multiplayer dragon arena.">
+<title>Mythic Flow Studio · Dragon Tower Defense, Apex Dragon &amp; BEAMLOCK</title>
+<meta name="description" content="Mythic Flow Studio makes Android games. Watch real gameplay highlights from Dragon Tower Defense, Apex Dragon, an online multiplayer dragon arena, and BEAMLOCK, a laser-routing puzzle.">
 <meta name="theme-color" content="#0a0a0c">
 <link rel="canonical" href="https://mythicflowstudio.com/">
 
@@ -80,6 +80,20 @@
       "sameAs": "https://play.google.com/store/apps/details?id=com.daniel.apexdragon",
       "author": { "@id": "https://mythicflowstudio.com/#organization" },
       "publisher": { "@id": "https://mythicflowstudio.com/#organization" }
+    },
+    {
+      "@type": ["VideoGame", "MobileApplication"],
+      "@id": "https://mythicflowstudio.com/#dragon-tower-defense",
+      "name": "Dragon Tower Defense",
+      "url": "https://mythicflowstudio.com/#dragon-tower-defense",
+      "description": "A tower defense game for Android with a dragon as the tower: seven dragons, each with powers of its own. Skeletons, slimes and giant spiders rush in from every side, every level gives three power cards to choose from, and a boss waits at the end of every stage.",
+      "genre": "Tower defense",
+      "gamePlatform": "Android",
+      "operatingSystem": "Android",
+      "applicationCategory": "Game",
+      "image": "https://mythicflowstudio.com/assets/media/dragontd-powers-poster.jpg",
+      "author": { "@id": "https://mythicflowstudio.com/#organization" },
+      "publisher": { "@id": "https://mythicflowstudio.com/#organization" }
     }
   ]
 }
@@ -94,7 +108,7 @@
      --bg-deep, --bg-panel, --line and --dim are kept because the Forge lab block uses them. */
   :root{
     --void:#0a0a0c; --void-2:#131316; --ink:#f5f5f1; --mist:#a8a8a3; --rule:rgba(255,255,255,.16);
-    --beam:#45C8FF; --amber:#FFC94A;
+    --beam:#45C8FF; --amber:#FFC94A; --flame:#FF7A3D;
     --bg-deep:var(--void); --bg-panel:var(--void-2); --line:var(--rule); --dim:var(--mist);
 
     --accent:var(--ink);
@@ -423,7 +437,7 @@
     <svg viewBox="0 0 1476 1152" aria-hidden="true"><use href="#emblem"/></svg><span>Mythic Flow</span>
   </a>
   <nav class="nav" aria-label="Primary">
-    <a href="#games" data-way="apex-dragon beamlock">Games</a>
+    <a href="#games" data-way="dragon-tower-defense apex-dragon beamlock">Games</a>
     <!-- forge:lab-nav:start --><a href="#lab">Lab</a><!-- forge:lab-nav:end -->
     <a class="nav-opt" href="#studio">Studio</a>
     <a href="#contact">Contact</a>
@@ -432,6 +446,7 @@
 
 <!-- Side rail on wide screens: where you are on the river. A link whose section is missing hides itself. -->
 <nav class="rail" aria-label="On this page">
+  <a href="#dragon-tower-defense"><span>Dragon TD</span><i aria-hidden="true"></i></a>
   <a href="#apex-dragon"><span>Apex Dragon</span><i aria-hidden="true"></i></a>
   <a href="#beamlock"><span>BEAMLOCK</span><i aria-hidden="true"></i></a>
   <a href="#lab"><span>Prototypes</span><i aria-hidden="true"></i></a>
@@ -478,11 +493,70 @@
   -->
   <div class="games" id="games">
 
+  <!-- ================= GAME SCENE: DRAGON TOWER DEFENSE ================= -->
+  <section class="game game--tall" id="dragon-tower-defense" data-place="dragon-tower-defense" data-stage style="--accent: var(--flame)" aria-labelledby="dragontd-name">
+    <div class="wrap duo">
+      <div class="copy-head rv">
+        <p class="label status"><span class="pulse" aria-hidden="true"></span>01 · Coming soon</p>
+        <h2 class="game-name" id="dragontd-name">Dragon<br>Tower<br>Defense</h2>
+        <p class="hook">Seven dragons · Endless monsters</p>
+        <!-- In closed testing: no store badge or QR code yet. At the launch, copy the .get block of BEAMLOCK. -->
+        <div class="get">
+          <div class="actions">
+            <a class="btn btn-ghost" href="mailto:hello@mythicflowstudio.com?subject=Dragon%20Tower%20Defense">Tell me when it is out</a>
+            <a class="btn btn-ghost" href="assets/media/dragontd-trailer.mp4" data-trailer-open="dragontd-trailer">
+              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="6" cy="6" r="5"/><path d="M4.9 3.9v4.2L8.2 6Z" fill="currentColor" stroke="none"/></svg>
+              Watch the trailer
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- MEDIA: real in-game footage, 720x1280, no audio. The clips play one after another. -->
+      <figure class="stage stage--tall">
+        <div class="glow" aria-hidden="true"><img src="assets/media/dragontd-powers-poster.jpg" width="720" height="1280" alt="" loading="lazy" decoding="async"></div>
+        <div class="screen" data-river-island>
+          <video data-footage muted playsinline preload="metadata" width="720" height="1280"
+                 poster="assets/media/dragontd-powers-poster.jpg" src="assets/media/dragontd-powers.mp4"
+                 aria-label="Dragon Tower Defense gameplay: seven dragons fight whole crowds of skeletons, slimes and spiders with fire breath, a giant bone hand, a mouth that swallows everyone, a frozen lake, thunder, an oak full of acorns and a moon to hang from."></video>
+        </div>
+      </figure>
+
+      <div class="copy-more rv">
+        <p class="pitch">She is small, she is red, and the whole forest is coming for her. Stand in the stone circle while skeletons, slimes and giant spiders rush in from every side. Every level gives you three power cards, and a giant boss waits at the end of every stage. Six more dragons are out there to find, each with a magic of its own.</p>
+        <ul class="hl" aria-label="Highlights">
+          <li>7 dragons to play</li>
+          <li>Fire, ice, lightning &amp; more</li>
+          <li>Pick 1 of 3 power cards</li>
+          <li>Boss fight in every stage</li>
+          <li>20 treasures to find</li>
+          <li>Works offline</li>
+        </ul>
+        <div class="clips" role="group" aria-label="Choose a clip">
+          <span class="label live"><span class="pulse" aria-hidden="true"></span>In-game footage</span>
+          <button class="clip is-on" type="button" data-clip aria-pressed="true"
+                  data-src="assets/media/dragontd-powers.mp4" data-poster="assets/media/dragontd-powers-poster.jpg"
+                  data-label="Dragon Tower Defense gameplay: seven dragons fight whole crowds of skeletons, slimes and spiders with fire breath, a giant bone hand, a mouth that swallows everyone, a frozen lake, thunder, an oak full of acorns and a moon to hang from.">Dragon powers</button>
+          <button class="clip" type="button" data-clip aria-pressed="false"
+                  data-src="assets/media/dragontd-dragons.mp4" data-poster="assets/media/dragontd-dragons-poster.jpg"
+                  data-label="Dragon Tower Defense gameplay: the seven dragons show themselves one after another: fire, ice, forest, electric, sand, bone and shadow.">Seven dragons</button>
+          <button class="clip" type="button" data-clip aria-pressed="false"
+                  data-src="assets/media/dragontd-bosses.mp4" data-poster="assets/media/dragontd-bosses-poster.jpg"
+                  data-label="Dragon Tower Defense gameplay: the ice dragon shatters the Stone King, the electric dragon strikes down a giant worm, and the red dragon burns a huge biting flower with a fire tornado.">Boss fights</button>
+          <button class="full" type="button" data-full aria-label="Show this clip full screen">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ================= /GAME SCENE ================= -->
+
   <!-- ================= GAME SCENE: APEX DRAGON ================= -->
   <section class="game game--wide" id="apex-dragon" data-place="apex-dragon" data-stage style="--accent: var(--amber)" aria-labelledby="apex-name">
     <div class="game-head wrap">
       <div class="bank-l rv">
-        <p class="label status"><span class="pulse" aria-hidden="true"></span>01 · On Google Play</p>
+        <p class="label status"><span class="pulse" aria-hidden="true"></span>02 · On Google Play</p>
         <h2 class="game-name" id="apex-name">Apex<br>Dragon</h2>
       </div>
       <i class="gap" data-river-via aria-hidden="true"></i>
@@ -557,7 +631,7 @@
   <section class="game game--tall" id="beamlock" data-place="beamlock" data-stage style="--accent: var(--beam)" aria-labelledby="beamlock-name">
     <div class="wrap duo">
       <div class="copy-head rv">
-        <p class="label status"><span class="pulse" aria-hidden="true"></span>02 · On Google Play</p>
+        <p class="label status"><span class="pulse" aria-hidden="true"></span>03 · On Google Play</p>
         <h2 class="game-name" id="beamlock-name">Beamlock</h2>
         <p class="hook">Bend the light · Lock the switches</p>
         <div class="get">
@@ -757,7 +831,7 @@
     <div class="wrap rv">
       <p class="label">Follow along</p>
       <h2 class="sec-title" id="contact-title">Be first to play what's next.</h2>
-      <p class="contact-copy">Want BEAMLOCK and Apex Dragon news, new highlights or a first look at our next game? Drop us a line. Players, press and partners all welcome.</p>
+      <p class="contact-copy">Want news about Dragon Tower Defense, Apex Dragon or BEAMLOCK, new highlights or a first look at our next game? Drop us a line. Players, press and partners all welcome.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="mailto:hello@mythicflowstudio.com">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.8" y="3.2" width="12.4" height="9.6" rx="2"/><path d="m2.5 4.5 5.5 4.2 5.5-4.2"/></svg>
@@ -780,6 +854,7 @@
     <nav aria-label="Games">
       <p class="label">Games</p>
       <ul class="foot-list">
+        <li><a href="#dragon-tower-defense">Dragon Tower Defense</a></li>
         <li><a href="#apex-dragon">Apex Dragon</a></li>
         <li><a href="#beamlock">BEAMLOCK</a></li>
       </ul>
@@ -794,6 +869,18 @@
     <p class="fine label">© <span data-year>2026</span> Mythic Flow Studio · All footage captured in-game</p>
   </div>
 </footer>
+
+<!-- Dragon Tower Defense trailer (1280x720, 32 s, with the game's own sounds, no music): plays only when opened -->
+<dialog class="trailer" id="dragontd-trailer" aria-label="Dragon Tower Defense trailer">
+  <div class="trailer-box">
+    <video class="trailer-video" controls playsinline preload="none" width="1280" height="720"
+           poster="assets/media/dragontd-trailer-poster.jpg" src="assets/media/dragontd-trailer.mp4"
+           aria-label="Dragon Tower Defense trailer: seven dragons show their powers against whole crowds of monsters, then the ice dragon fights the Stone King, the electric dragon a giant worm and the red dragon a huge biting flower."></video>
+    <button class="trailer-close" type="button" data-trailer-close aria-label="Close the trailer">
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg>
+    </button>
+  </div>
+</dialog>
 
 <!-- Apex Dragon trailer (1280x720, 27 s, no audio; the Play store video): plays only when opened -->
 <dialog class="trailer" id="apex-trailer" aria-label="Apex Dragon trailer">
